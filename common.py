@@ -77,7 +77,7 @@ class Game:
         e = time.time() + t
         while (r := e - time.time()) > 0: s.check(); time.sleep(min(r, .05))
 
-    def front(s): return exe_of(u.GetForegroundWindow()).lower().endswith('endfield.exe')
+    def front(s): return exe_of(u.GetForegroundWindow()).lower().endswith(('endfield.exe', 'arknights endfield\\platformprocess.exe'))   # 后者是活动网页窗口
 
     def rect(s):
         """游戏窗口在屏幕上的位置；游戏不在最前面就切回去（按 End 可停）"""

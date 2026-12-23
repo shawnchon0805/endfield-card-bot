@@ -4,17 +4,18 @@ from tkinter import ttk, messagebox
 import common, main
 
 HELP = {'landlord': '先在游戏里进入「环带斗牌」的对局（训练或匹配），程序看到牌桌就会开始打。',
-        'darkjack': '先在游戏里进入「巫数乱斗」的对局（训练或匹配），程序看到牌桌就会开始打。'}
+        'darkjack': '先在游戏里进入「巫数乱斗」的对局（训练或匹配），程序看到牌桌就会开始打。',
+        'sorter': '先在游戏里打开活动「分拣吧！管礼员」并进入一关（第一次要先点完新手提示），程序会自动按键分拣。'}
 
 
 class App:
     def __init__(s, root):
         s.root, s.q, s.game = root, queue.Queue(), None
-        root.title('终末地牌局助手'); root.geometry('640x460'); root.minsize(520, 360)
+        root.title('终末地牌局助手'); root.geometry('700x460'); root.minsize(520, 360)
         f = ttk.Frame(root, padding=12); f.pack(fill='both', expand=True)
         r = ttk.Frame(f); r.pack(fill='x')
         s.mode = tk.StringVar(value='landlord')
-        for v, t in (('landlord', '环带斗牌'), ('darkjack', '巫数乱斗')): ttk.Radiobutton(r, text=t, value=v, variable=s.mode, command=s.tip).pack(side='left', padx=(0, 14))
+        for v, t in (('landlord', '环带斗牌'), ('darkjack', '巫数乱斗'), ('sorter', '分拣礼盒')): ttk.Radiobutton(r, text=t, value=v, variable=s.mode, command=s.tip).pack(side='left', padx=(0, 14))
         ttk.Label(r, text='连打局数').pack(side='left'); s.n = tk.IntVar(value=1); ttk.Spinbox(r, from_=1, to=50, width=4, textvariable=s.n).pack(side='left', padx=(4, 14))
         s.rec = tk.BooleanVar(); ttk.Checkbutton(r, text='录像（需要 ffmpeg）', variable=s.rec).pack(side='left')
         s.watch = tk.BooleanVar(); ttk.Checkbutton(r, text='只看不动', variable=s.watch).pack(side='left', padx=8)
