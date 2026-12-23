@@ -1,0 +1,10 @@
+__pycache__/
+logs/
+dist/
+build/
+venv/
+*.spec
+*.exe
+*.obj
+*.mkv
+*.log
